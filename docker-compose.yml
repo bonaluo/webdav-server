@@ -1,0 +1,15 @@
+services:
+  webdav:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: webdav
+    environment:
+      - WEBDAV_USER=${WEBDAV_USER}
+      - WEBDAV_PASSWORD=${WEBDAV_PASSWORD}
+      - WEBDAV_PORT=${WEBDAV_PORT}
+    volumes:
+      - /mnt/g/docker/webdav:/data
+    ports:
+      - "${WEBDAV_PORT}:${WEBDAV_PORT}"
+    restart: unless-stopped
