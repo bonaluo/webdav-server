@@ -6,22 +6,22 @@
 
 ### 1. 配置
 
-复制环境变量模板并修改（主要是账号密码）：
+从模板创建本地配置并修改：
 
 ```bash
-cp docker.env .env
-# 编辑 .env 设置 WEBDAV_USER 和 WEBDAV_PASSWORD
+cp docker.env.example docker.env
+# 编辑 docker.env，将变量改为你自己的值
 ```
 
-`.env` 配置项：
+配置项：
 
-| 变量 | 默认值 | 说明 |
+| 变量 | 示例值 | 说明 |
 |------|--------|------|
-| `WEBDAV_USER` | `bonaluo` | 登录用户名 |
-| `WEBDAV_PASSWORD` | `123jianimabi` | 登录密码 |
+| `WEBDAV_USER` | `admin` | 登录用户名 |
+| `WEBDAV_PASSWORD` | `changeme` | 登录密码 |
 | `WEBDAV_PORT` | `50000` | 服务端口 |
 | `WEBDAV_ROOT` | `/data` | 数据存储路径（容器内） |
-| `PYTHON_IMAGE` | `docker.1ms.run/library/python:3.11-slim` | Python 基础镜像（国内加速） |
+| `DATA_DIR` | `/mnt/g/docker/webdav` | 数据存储路径（宿主机） |
 
 ### 2. 构建并启动
 
@@ -53,7 +53,7 @@ CI=true ./build.sh
 每次文件被覆盖或删除时，自动保存旧版本到项目目录下的时间戳文件夹：
 
 ```
-/mnt/g/docker/webdav/
+<DATA_DIR>/
 ├── test/                        # 你的同步目录
 │   ├── a.txt                    # 当前最新
 │   ├── b.txt                    # 当前最新
@@ -73,12 +73,12 @@ CI=true ./build.sh
 
 ```
 webdav-server/
-├── Dockerfile           # 多阶段构建，ARG 参数化基础镜像
-├── build.sh             # CI 感知的构建脚本
-├── docker-compose.yml   # compose 编排
-├── docker.env           # 环境变量模板（提交到仓库）
-├── .env                 # 本地配置（被 gitignore，不提交）
-├── webdav_run.py        # 服务入口 + 版本备份逻辑
+├── Dockerfile              # 多阶段构建，ARG 参数化基础镜像
+├── build.sh                # CI 感知的构建脚本
+├── docker-compose.yml      # compose 编排
+├── docker.env.example      # 环境变量模板（提交到仓库）
+├── docker.env              # 本地配置（被 gitignore，不提交）
+├── webdav_run.py           # 服务入口 + 版本备份逻辑
 ├── .gitignore
 └── requirements.txt
 ```

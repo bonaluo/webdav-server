@@ -15,8 +15,12 @@ set -e
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 cd "$SCRIPT_DIR"
 
-# 加载 .env
-source ./.env
+# 加载 docker.env（本地配置，从 docker.env.example 复制修改）
+if [ -f docker.env ]; then
+  set -a
+  source docker.env
+  set +a
+fi
 
 # ── 镜像源策略 ──────────────────────────────────
 # CI 环境用官方源，本地用国内镜像加速
@@ -36,10 +40,10 @@ ACTION="${1:-up}"
 
 case "${ACTION}" in
   up)
-    docker compose up -d --build
+    docker compose --env-file docker.env up -d --build
     ;;
   build)
-    docker compose build
+    docker compose --env-file docker.env build
     ;;
   *)
     echo "用法: $0 [build|up]"
