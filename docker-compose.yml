@@ -3,6 +3,8 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        - MIRROR_REGISTRY=${MIRROR_REGISTRY:-}
     container_name: webdav
     environment:
       - WEBDAV_USER=${WEBDAV_USER}

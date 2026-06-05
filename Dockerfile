@@ -1,5 +1,6 @@
-# ===== Stage 1: Builder =====
-FROM docker.1ms.run/library/python:3.11-slim AS builder
+# ===== 基础镜像参数（可在构建时覆盖，用于切换镜像源）=====
+ARG MIRROR_REGISTRY=
+FROM ${MIRROR_REGISTRY}python:3.11-slim AS builder
 
 WORKDIR /build
 
@@ -9,10 +10,9 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 
 # ===== Stage 2: Runtime =====
-FROM docker.1ms.run/library/python:3.11-slim
+FROM ${MIRROR_REGISTRY}python:3.11-slim
 
 ENV DEBIAN_FRONTEND=noninteractive
-# 运行时路径，docker.env 注入
 ARG WEBDAV_PORT=50000
 ARG WEBDAV_USER=admin
 ARG WEBDAV_PASSWORD=changeme
