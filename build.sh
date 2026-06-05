@@ -8,8 +8,7 @@
 # 镜像源（参考 singbox-dashboard 模式）:
 #   ./build.sh                        # 本地使用镜像加速
 #   CI=true ./build.sh                # CI 环境用官方源
-#
-# 也可以通过 .env 中的 MIRROR_REGISTRY 覆盖
+#   PYTHON_IMAGE=my-python:3.11 ./build.sh  # 自定义镜像
 
 set -e
 
@@ -21,15 +20,16 @@ source ./.env
 
 # ── 镜像源策略 ──────────────────────────────────
 # CI 环境用官方源，本地用国内镜像加速
+# PYTHON_IMAGE 会被 docker compose build 作为 --build-arg 透传给 Dockerfile
 if [ "${CI}" = "true" ]; then
-  MIRROR_REGISTRY="${MIRROR_REGISTRY:-}"
+  export PYTHON_IMAGE="${PYTHON_IMAGE:-python:3.11-slim}"
 else
-  MIRROR_REGISTRY="${MIRROR_REGISTRY:-docker.1ms.run/library/}"
+  export PYTHON_IMAGE="${PYTHON_IMAGE:-docker.1ms.run/library/python:3.11-slim}"
 fi
 
 echo "=========================================="
 echo "  webdav-server 构建"
-echo "  MIRROR_REGISTRY: ${MIRROR_REGISTRY:-<none>=Docker Hub}"
+echo "  PYTHON_IMAGE: ${PYTHON_IMAGE}"
 echo "=========================================="
 
 ACTION="${1:-up}"

@@ -4,7 +4,7 @@ services:
       context: .
       dockerfile: Dockerfile
       args:
-        - MIRROR_REGISTRY=${MIRROR_REGISTRY:-}
+        - PYTHON_IMAGE=${PYTHON_IMAGE:-python:3.11-slim}
     container_name: webdav
     environment:
       - WEBDAV_USER=${WEBDAV_USER}
