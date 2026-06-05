@@ -2,6 +2,7 @@
 ARG PYTHON_IMAGE=python:3.11-slim
 FROM ${PYTHON_IMAGE} AS builder
 
+ARG GIT_COMMIT=unknown
 WORKDIR /build
 
 COPY requirements.txt .
@@ -12,6 +13,7 @@ COPY . .
 # ===== Stage 2: Runtime =====
 ARG PYTHON_IMAGE=python:3.11-slim
 FROM ${PYTHON_IMAGE}
+ARG GIT_COMMIT=unknown
 
 ENV DEBIAN_FRONTEND=noninteractive
 ARG WEBDAV_PORT=50000
@@ -27,6 +29,7 @@ RUN apt-get update && apt-get install -y \
     && pip install --no-cache-dir --break-system-packages wsgidav cheroot
 
 WORKDIR /app
+RUN echo "$GIT_COMMIT" > /app/VERSION
 COPY --from=builder /build/webdav_run.py .
 COPY docker.env /app/.env
 RUN chmod +x webdav_run.py
