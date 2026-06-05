@@ -11,7 +11,7 @@ services:
       - WEBDAV_PASSWORD=${WEBDAV_PASSWORD}
       - WEBDAV_PORT=${WEBDAV_PORT}
     volumes:
-      - ${DATA_DIR:-/mnt/g/docker/webdav}:/data
+      - ${DATA_DIR:-./data}:/data
     ports:
       - "${WEBDAV_PORT}:${WEBDAV_PORT}"
     restart: unless-stopped

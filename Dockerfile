@@ -33,10 +33,6 @@ RUN echo "$GIT_COMMIT" > /app/VERSION
 COPY --from=builder /build/webdav_run.py .
 RUN chmod +x webdav_run.py
 
-# .env is optional — all config has defaults in webdav_run.py
-# For local customization, mount or COPY .env into /app/ at runtime
-COPY docker.env.example /app/.env.example
-
 EXPOSE $WEBDAV_PORT
 
 CMD ["python3", "webdav_run.py"]
