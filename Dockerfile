@@ -1,5 +1,5 @@
 # ===== Stage 1: Builder =====
-FROM python:3.11-slim AS builder
+FROM docker.1ms.run/library/python:3.11-slim AS builder
 
 WORKDIR /build
 
@@ -9,7 +9,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 
 # ===== Stage 2: Runtime =====
-FROM python:3.11-slim
+FROM docker.1ms.run/library/python:3.11-slim
 
 ENV DEBIAN_FRONTEND=noninteractive
 # 运行时路径，docker.env 注入
