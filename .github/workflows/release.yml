@@ -29,3 +29,12 @@ jobs:
           tags: |
             ${{ secrets.DOCKER_USERNAME }}/webdav-server:${{ env.VERSION }}
             ${{ secrets.DOCKER_USERNAME }}/webdav-server:latest
+
+      - name: Update Docker Hub description
+        uses: peter-evans/dockerhub-description@v5
+        with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_TOKEN }}
+          repository: ${{ secrets.DOCKER_USERNAME }}/webdav-server
+          readme-filepath: ./DOCKER_HUB.md
+          short-description: WebDAV server with file version backup (WsgiDAV + Docker)
